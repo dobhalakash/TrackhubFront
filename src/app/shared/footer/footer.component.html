@@ -1,0 +1,214 @@
+
+<!-- ═════════ TRUST BAR ═════════ -->
+<div class="dn-footer-trust">
+  <div class="dn-footer-trust__inner">
+
+    <div class="dn-footer-trust-item">
+      <i class="fa-solid fa-lock"></i>
+      <div>
+        <strong>Secure Payments</strong>
+        <span>100% Safe & Encrypted Checkout</span>
+      </div>
+    </div>
+
+    <div class="dn-footer-trust-item">
+      <i class="fa-solid fa-truck-fast"></i>
+      <div>
+        <strong>Fast Delivery</strong>
+        <span>Quick Shipping Across India</span>
+      </div>
+    </div>
+
+    <div class="dn-footer-trust-item">
+      <i class="fa-solid fa-headset"></i>
+      <div>
+        <strong>24/7 Support</strong>
+        <span>Dedicated Customer Assistance</span>
+      </div>
+    </div>
+
+    <div class="dn-footer-trust-item">
+      <i class="fa-solid fa-medal"></i>
+      <div>
+        <strong>Premium Quality</strong>
+        <span>High-Performance Sportswear</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═════════ MAIN FOOTER ═════════ -->
+<footer class="dn-footer">
+  <div class="dn-footer-inner">
+
+    <!-- Brand Column -->
+    <div class="dn-footer-brand">
+
+      <div class="dn-footer-logo">
+
+        <div class="dn-footer-logo__icon">
+          <i class="fa-solid fa-shirt"></i>
+        </div>
+
+        <div class="dn-footer-logo__text">
+          <span class="dn-footer-logo__name">
+            Track<strong>Hub</strong>
+          </span>
+          <span class="dn-footer-logo__tagline">
+            Premium Jerseys. Built for Champions.
+          </span>
+        </div>
+
+      </div>
+
+      <p>
+        TrackHub delivers premium-quality jerseys, teamwear,
+        and sports apparel engineered for performance,
+        comfort, and style. From cricket and football to
+        basketball and custom team kits, we've got every
+        athlete covered.
+      </p>
+
+      <div class="dn-footer-social">
+        <a href="#" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+
+        <a href="#" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#" aria-label="X">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+
+        <a href="#" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Quick Links -->
+    <div class="dn-footer-col">
+      <h6>Shop</h6>
+
+      <a routerLink="/products">All Jerseys</a>
+
+      <a
+        routerLink="/products"
+        [queryParams]="{ sortBy: 'trending' }">
+        Best Sellers
+      </a>
+
+      <a routerLink="/products">Cricket Jerseys</a>
+
+      <a routerLink="/products">Football Jerseys</a>
+
+      <a routerLink="/products">New Arrivals</a>
+
+      <a routerLink="/products">Special Offers</a>
+    </div>
+
+    <!-- Account -->
+    <div class="dn-footer-col">
+      <h6>My Account</h6>
+
+      <a routerLink="/login">Sign In</a>
+
+      <a routerLink="/register">Create Account</a>
+
+      <a routerLink="/orders">Track Order</a>
+
+      <a routerLink="/wishlist">Wishlist</a>
+
+      <a routerLink="/register/business">
+        Become a Seller
+      </a>
+    </div>
+
+    <!-- Support -->
+    <div class="dn-footer-col">
+      <h6>Customer Support</h6>
+
+      <a routerLink="/contact">Contact Us</a>
+
+      <a routerLink="/contact">Shipping Policy</a>
+
+      <a routerLink="/contact">Returns & Exchanges</a>
+
+      <a routerLink="/contact">Size Guide</a>
+
+      <a routerLink="/contact">FAQs</a>
+    </div>
+
+    <!-- Contact -->
+    <div class="dn-footer-col dn-footer-contact">
+
+      <h6>Get in Touch</h6>
+
+      <div class="dn-footer-contact-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>+91 98765 43210</span>
+      </div>
+
+      <div class="dn-footer-contact-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>support&#64;trackhub.com</span>
+      </div>
+
+      <div class="dn-footer-contact-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Chhatrapati Sambhajinagar, Maharashtra, India</span>
+      </div>
+
+      <div class="dn-footer-badges">
+        <span class="dn-footer-badge">
+          <i class="fa-brands fa-google-pay"></i>
+        </span>
+
+        <span class="dn-footer-badge">
+          <i class="fa-brands fa-cc-visa"></i>
+        </span>
+
+        <span class="dn-footer-badge">
+          <i class="fa-brands fa-cc-mastercard"></i>
+        </span>
+
+        <span class="dn-footer-badge">
+          UPI
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="dn-footer-bottom">
+    <div class="dn-footer-bottom__inner">
+
+      <span>
+        &copy; {{ year }} TrackHub.
+        All Rights Reserved.
+      </span>
+
+      <div class="dn-footer-bottom__links">
+        <a routerLink="/privacy-policy">
+          Privacy Policy
+        </a>
+
+        <a routerLink="/terms">
+          Terms & Conditions
+        </a>
+
+        <a routerLink="/refund-policy">
+          Refund Policy
+        </a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+

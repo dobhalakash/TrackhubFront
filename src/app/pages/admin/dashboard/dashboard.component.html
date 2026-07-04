@@ -1,0 +1,104 @@
+<div class="th-page-container">
+  <h1 class="th-section-title">Admin Dashboard</h1>
+
+  <div class="th-admin-page">
+    <aside class="th-admin-sidebar">
+      <app-admin-nav></app-admin-nav>
+    </aside>
+
+    <div class="th-admin-content">
+      @if (loading()) {
+        <p class="th-text-muted">Loading dashboard...</p>
+      } @else if (stats()) {
+        <div class="th-stat-grid">
+          <div class="th-card th-stat-card">
+            <span class="th-stat-label">Total Users</span>
+            <span class="th-stat-value">{{ stats()!.totalUsers }}</span>
+          </div>
+          <div class="th-card th-stat-card">
+            <span class="th-stat-label">Customers</span>
+            <span class="th-stat-value">{{ stats()!.totalCustomers }}</span>
+          </div>
+          <div class="th-card th-stat-card">
+            <span class="th-stat-label">Business Accounts</span>
+            <span class="th-stat-value">{{ stats()!.totalBusinessAccounts }}</span>
+          </div>
+          <div class="th-card th-stat-card">
+            <span class="th-stat-label">Pending Approvals</span>
+            <span class="th-stat-value" [class.th-stat-warning]="stats()!.pendingBusinessApprovals > 0">
+              {{ stats()!.pendingBusinessApprovals }}
+            </span>
+          </div>
+          <div class="th-card th-stat-card">
+            <span class="th-stat-label">Total Orders</span>
+            <span class="th-stat-value">{{ stats()!.totalOrders }}</span>
+          </div>
+          <div class="th-card th-stat-card">
+            <span class="th-stat-label">Total Products</span>
+            <span class="th-stat-value">{{ stats()!.totalProducts }}</span>
+          </div>
+          <div class="th-card th-stat-card">
+            <span class="th-stat-label">Total Categories</span>
+            <span class="th-stat-value">{{ stats()!.totalCategories }}</span>
+          </div>
+          <div class="th-card th-stat-card">
+            <span class="th-stat-label">Total Revenue</span>
+            <span class="th-stat-value">₹{{ stats()!.totalRevenue | number:'1.0-0' }}</span>
+          </div>
+        </div>
+
+        @if (stats()!.pendingBusinessApprovals > 0) {
+          <div class="th-card th-alert-card">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            {{ stats()!.pendingBusinessApprovals }} business account(s) awaiting approval.
+            <a routerLink="/admin/businesses">Review Now</a>
+          </div>
+        }
+      }
+
+      <!-- System Logs -->
+      <div class="th-card th-logs-card">
+        <div class="th-logs-card__header">
+          <h6><i class="fa-solid fa-file-lines"></i> System Logs</h6>
+          <p class="th-text-muted">Review real-time application activity to check user behaviour or diagnose issues.</p>
+        </div>
+
+        <div class="th-logs-card__actions">
+          <button class="btn-th-primary" [disabled]="downloadingLogs()" (click)="downloadLogs()">
+            @if (downloadingLogs()) {
+              <i class="fa-solid fa-circle-notch fa-spin"></i> Preparing...
+            } @else {
+              <i class="fa-solid fa-download"></i> Download Full Log File
+            }
+          </button>
+          <button class="btn-th-outline" (click)="toggleLogViewer()">
+            <i class="fa-solid fa-eye"></i> {{ showLogViewer() ? 'Hide' : 'View' }} Recent Activity
+          </button>
+        </div>
+
+        @if (logError()) {
+          <p class="th-error-text">{{ logError() }}</p>
+        }
+
+        @if (showLogViewer()) {
+          <div class="th-log-viewer">
+            <div class="th-log-viewer__toolbar">
+              <span class="th-text-muted">Last {{ logLines().length }} lines</span>
+              <button class="btn-th-outline th-log-refresh" [disabled]="loadingLogTail()" (click)="refreshLogTail()">
+                <i class="fa-solid fa-rotate" [class.fa-spin]="loadingLogTail()"></i> Refresh
+              </button>
+            </div>
+            <div class="th-log-output">
+              @for (line of logLines(); track $index) {
+                <div class="th-log-line">{{ line }}</div>
+              }
+            </div>
+            @if (logLines().length === 0 && !loadingLogTail()) {
+              <p class="th-text-muted">No log entries yet.</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,236 @@
+@if (loading()) {
+  <div class="th-page-container">
+    <p class="th-text-muted">Loading product...</p>
+  </div>
+} @else if (!product()) {
+  <div class="th-page-container">
+    <div class="th-empty-state th-card">
+      <p>Product not found.</p>
+      <a routerLink="/products" class="btn-th-outline">Back to Shop</a>
+    </div>
+  </div>
+} @else {
+  <div class="th-page-container">
+    <div class="th-breadcrumb th-text-muted">
+      <a routerLink="/products">Shop</a> / <a [routerLink]="['/products']" [queryParams]="{ categoryId: product()!.categoryId }">{{ product()!.categoryName }}</a> / {{ product()!.name }}
+    </div>
+
+    <div class="th-pd-layout">
+      <!-- Gallery -->
+      <div class="th-pd-gallery">
+        <div class="th-pd-main-image th-card">
+          <img [src]="selectedImage()?.imageUrl || 'https://images.unsplash.com/photo-1521577352947-9bb58764b69a?w=600'" [alt]="product()!.name">
+        </div>
+        @if (product()!.images.length > 1) {
+          <div class="th-pd-thumbs">
+            @for (img of product()!.images; track img.id) {
+              <button class="th-pd-thumb" [class.active]="selectedImage()?.id === img.id" (click)="selectImage(img)">
+                <img [src]="img.imageUrl" [alt]="product()!.name">
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Info -->
+      <div class="th-pd-info">
+        <div class="th-product-team th-text-muted">{{ product()!.brand }}</div>
+        <h1 class="th-pd-title">{{ product()!.name }}</h1>
+
+        @if (product()!.averageRating > 0) {
+          <div class="th-rating th-pd-rating">
+            <i class="fa-solid fa-star"></i> {{ product()!.averageRating | number:'1.1-1' }}
+            <span class="th-text-muted">({{ reviews().length }} reviews)</span>
+          </div>
+        }
+
+        <div class="th-pd-price-row">
+          @if (product()!.discountPercentage > 0) {
+            <span class="th-price-strike th-pd-strike">₹{{ product()!.price | number:'1.0-0' }}</span>
+            <span class="th-discount-badge">{{ product()!.discountPercentage }}% OFF</span>
+          }
+          <span class="th-price th-pd-price">₹{{ product()!.finalPrice | number:'1.0-0' }}</span>
+        </div>
+
+        <div class="th-pd-shipping-info">
+          @if (product()!.shippingCharge > 0) {
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>Delivery: ₹{{ product()!.shippingCharge | number:'1.0-0' }}</span>
+          } @else {
+            <i class="fa-solid fa-truck-fast"></i>
+            <span class="th-free-shipping">Free Delivery</span>
+          }
+        </div>
+
+        <p class="th-pd-description">{{ product()!.description }}</p>
+
+        @if (product()!.variants.length > 0) {
+          <div class="th-pd-sizes">
+            <div class="th-pd-sizes__header">
+              <label>Select Size</label>
+              @if (product()!.categorySizeGuide) {
+                <button type="button" class="th-size-guide-toggle" (click)="showSizeGuide.set(!showSizeGuide())">
+                  <i class="fa-solid fa-ruler"></i> Size Guide
+                </button>
+              }
+            </div>
+            @if (showSizeGuide() && product()!.categorySizeGuide) {
+              <div class="th-size-guide-panel">{{ product()!.categorySizeGuide }}</div>
+            }
+            <div class="th-size-options">
+              @for (variant of product()!.variants; track variant.id) {
+                <button class="th-size-chip" [class.active]="selectedSize() === variant.size"
+                        [disabled]="variant.stock === 0"
+                        (click)="selectSize(variant.size)">
+                  {{ variant.size.replace('_', ' ') }}
+                </button>
+              }
+            </div>
+            @if (selectedSize() && variantStock(selectedSize()!) === 0) {
+              <p class="th-out-of-stock-text">This size is currently out of stock.</p>
+            }
+          </div>
+        }
+
+        <div class="th-pd-quantity">
+          <label>Quantity</label>
+          <div class="th-qty-control">
+            <button (click)="changeQuantity(-1)">-</button>
+            <span>{{ quantity() }}</span>
+            <button (click)="changeQuantity(1)">+</button>
+          </div>
+        </div>
+
+        @if (authService.canShop()) {
+          <div class="th-pd-actions">
+            <button class="btn-th-primary th-pd-add-btn" [disabled]="product()!.stock === 0" (click)="addToCart()">
+              <i class="fa-solid fa-cart-plus"></i> Add to Cart
+            </button>
+            <button class="btn-th-outline th-pd-wishlist-btn" (click)="toggleWishlist()">
+              <i class="fa-solid fa-heart" [class.active]="wishlistService.wishlistProductIds().has(product()!.id)"></i>
+            </button>
+          </div>
+        } @else {
+          <div class="th-pd-view-only">
+            <i class="fa-solid fa-eye"></i> Viewing only - business and admin accounts cannot purchase products.
+          </div>
+        }
+
+        @if (addedMessage()) {
+          <p class="th-success-text"><i class="fa-solid fa-circle-check"></i> Added to cart!</p>
+        }
+
+        @if (product()!.stock === 0) {
+          <p class="th-out-of-stock-text">This product is currently out of stock.</p>
+
+          @if (notifySubscribed()) {
+            <p class="th-success-text"><i class="fa-solid fa-circle-check"></i> We'll email you when it's back in stock.</p>
+          } @else {
+            <div class="th-notify-form">
+              <input type="email" class="form-control" placeholder="Your email address"
+                     [ngModel]="notifyEmail()" (ngModelChange)="notifyEmail.set($event)">
+              <button type="button" class="btn-th-outline" [disabled]="notifyBusy()" (click)="subscribeStockAlert()">
+                @if (notifyBusy()) { Subscribing... } @else { Notify Me }
+              </button>
+            </div>
+            @if (notifyError()) { <p class="th-error-text">{{ notifyError() }}</p> }
+          }
+        } @else if (product()!.stock <= 5) {
+          <p class="th-low-stock-text">Only {{ product()!.stock }} left in stock!</p>
+        }
+
+        <div class="th-pd-meta th-text-muted">
+          <span>SKU: {{ product()!.sku }}</span>
+          <span>Sold by: {{ product()!.businessName }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <section class="th-section th-reviews-section">
+      <h2 class="th-section-title">Customer Reviews</h2>
+
+      @if (authService.isLoggedIn()) {
+        <div class="th-card th-review-form">
+          <h6>Write a Review</h6>
+          <div class="th-rating-input">
+            @for (star of averageRatingStars; track star) {
+              <i class="fa-solid fa-star" [class.active]="star <= reviewForm.rating" (click)="reviewForm.rating = star"></i>
+            }
+          </div>
+          <textarea class="form-control" rows="3" placeholder="Share your thoughts about this product..."
+                    [(ngModel)]="reviewForm.comment"></textarea>
+          @if (reviewError) {
+            <p class="th-error-text">{{ reviewError }}</p>
+          }
+          @if (reviewSuccess) {
+            <p class="th-success-text">Thanks for your review!</p>
+          }
+          <button class="btn-th-primary mt-2" [disabled]="reviewSubmitting" (click)="submitReview()">
+            Submit Review
+          </button>
+        </div>
+      }
+
+      @if (reviews().length === 0) {
+        <p class="th-text-muted">No reviews yet. Be the first to review this product!</p>
+      } @else {
+        <div class="th-review-list">
+          @for (review of reviews(); track review.id) {
+            <div class="th-card th-review-item">
+              <div class="th-review-header">
+                <strong>{{ review.userName }}</strong>
+                <div class="th-rating">
+                  @for (star of averageRatingStars; track star) {
+                    <i class="fa-solid fa-star" [class.active]="star <= review.rating"></i>
+                  }
+                </div>
+              </div>
+              @if (review.comment) {
+                <p>{{ review.comment }}</p>
+              }
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    @if (relatedProducts().length > 0) {
+      <section class="th-pd-related">
+        <h3>You May Also Like</h3>
+        <div class="th-product-grid">
+          @for (p of relatedProducts(); track p.id) {
+            <a [routerLink]="['/products', p.id]" class="th-card th-product-card">
+              <div class="th-product-image-link">
+                <img [src]="p.primaryImageUrl || 'assets/shopping.webp'" [alt]="p.name" loading="lazy">
+              </div>
+              <div class="th-product-info">
+                <span class="th-product-name">{{ p.name }}</span>
+                <span class="th-price">₹{{ p.finalPrice | number:'1.0-0' }}</span>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+    }
+
+    @if (recentlyViewed().length > 0) {
+      <section class="th-pd-related">
+        <h3>Recently Viewed</h3>
+        <div class="th-product-grid">
+          @for (p of recentlyViewed(); track p.id) {
+            <a [routerLink]="['/products', p.id]" class="th-card th-product-card">
+              <div class="th-product-image-link">
+                <img [src]="p.primaryImageUrl || 'assets/shopping.webp'" [alt]="p.name" loading="lazy">
+              </div>
+              <div class="th-product-info">
+                <span class="th-product-name">{{ p.name }}</span>
+                <span class="th-price">₹{{ p.finalPrice | number:'1.0-0' }}</span>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+    }
+  </div>
+}

@@ -1,0 +1,75 @@
+<div class="th-auth-page">
+  <div class="th-card th-auth-card">
+  <div class="th-auth-header">
+
+    <img
+      src="assets/Track Hub Logo.png"
+      alt="TrackHub Logo"
+      class="th-auth-logo">
+
+    <h1>Welcome Back</h1>
+    <p class="th-text-muted">Login to your TrackHub account</p>
+
+  </div>
+
+
+    <form (ngSubmit)="submit()" #loginForm="ngForm">
+      <div class="th-form-group">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required
+               [(ngModel)]="form.email" placeholder="you@example.com">
+      </div>
+
+      <div class="th-form-group">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" required
+               [(ngModel)]="form.password" placeholder="••••••••">
+      </div>
+
+      @if (error()) {
+        <p class="th-error-text">{{ error() }}</p>
+      }
+
+      <button type="submit" class="btn-th-primary full-width" [disabled]="loading() || !loginForm.valid">
+        @if (loading()) { Logging in... } @else { Login }
+      </button>
+    </form>
+
+    <div class="sk-auth-divider"><span>OR</span></div>
+
+    <div class="sk-social-buttons">
+      <button type="button" class="sk-social-btn sk-social-btn--google" [disabled]="!!socialLoading()" (click)="signInWithGoogle()">
+        @if (socialLoading() === 'GOOGLE') { <i class="fa-solid fa-circle-notch fa-spin"></i> } @else { <i class="fa-brands fa-google"></i> }
+        Continue with Google
+      </button>
+      <button type="button" class="sk-social-btn sk-social-btn--facebook" [disabled]="!!socialLoading()" (click)="signInWithFacebook()">
+        @if (socialLoading() === 'FACEBOOK') { <i class="fa-solid fa-circle-notch fa-spin"></i> } @else { <i class="fa-brands fa-facebook"></i> }
+        Continue with Facebook
+      </button>
+      <button type="button" class="sk-social-btn sk-social-btn--apple" [disabled]="!!socialLoading()" (click)="signInWithApple()">
+        @if (socialLoading() === 'APPLE') { <i class="fa-solid fa-circle-notch fa-spin"></i> } @else { <i class="fa-brands fa-apple"></i> }
+        Continue with Apple
+      </button>
+    </div>
+
+    <div class="th-signup-options">
+      <p class="th-signup-options__label">New to TrackHub?</p>
+      <a routerLink="/register" class="th-signup-card th-signup-card--customer">
+        <div class="th-signup-card__icon"><i class="fa-solid fa-user-plus"></i></div>
+        <div class="th-signup-card__text">
+          <strong>Sign Up as Customer</strong>
+          <span>Shop jerseys, teamwear &amp; more</span>
+        </div>
+        <i class="fa-solid fa-arrow-right th-signup-card__arrow"></i>
+      </a>
+      <a routerLink="/register/business" class="th-signup-card th-signup-card--business">
+        <div class="th-signup-card__icon"><i class="fa-solid fa-store"></i></div>
+        <div class="th-signup-card__text">
+          <strong>Register Your Business</strong>
+          <span>Start selling on TrackHub</span>
+        </div>
+        <i class="fa-solid fa-arrow-right th-signup-card__arrow"></i>
+      </a>
+    </div>
+  </div>
+</div>
